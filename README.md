@@ -1,5 +1,5 @@
-# Mo Notes
+# Mo Notes 已迁移
 
-[阅读 AI 与技术笔记](https://moliq1.github.io/mo-notes-web/)
+正式站点：[https://moliq1.github.io/](https://moliq1.github.io/)。
 
-本仓库用于发布静态网页。站点由自动构建生成，请勿直接编辑生成的文件。
+在 [moliq1.github.io](https://github.com/moliq1/moliq1.github.io) 维护源码和笔记。本仓库仅保留原访问地址的跳转及历史发布记录，无需更新。
