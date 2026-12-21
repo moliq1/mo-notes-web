@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从大模型原理到 Agent 开发，记录我读论文、拆源码、做实验的过程。"><meta name="color-scheme" content="light dark"><title>AI 与技术笔记 · Mo Notes</title><link rel="icon" href="/mo-notes-web/mo.svg"><script>
+      try {
+        if (localStorage.getItem('mo-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script><style>@font-face{font-family:MoSerif;src:url(/mo-notes-web/title.otf) format("opentype");font-weight:700;font-display:swap}*{box-sizing:border-box}:root{--ink: #121924;--text: #495365;--muted: #697689;--blue: #2858eb;--paper: #fff;--shade: #b9cfff;--tint: #e0eaff;--wash: #f4f7ff;--line: #e2e7f0;--dots: #c5d5fb;--serif: MoSerif, "Songti SC", "Noto Serif CJK SC", serif;--bar: 78px;color-scheme:light}:root[data-theme=dark]{--ink: #f0f3fb;--paper: #10151f;--text: #bec9da;--muted: #99a9c1;--blue: #89acff;--shade: #244891;--tint: #1c3462;--wash: #141f33;--line: #2a3548;--dots: #304870;color-scheme:dark}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 -apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}button,input{font:inherit;color:inherit;background:none;border:0;min-width:0}button,a{touch-action:manipulation}button{cursor:pointer;padding:0}h1,h2,h3,p{margin:0}button,a,select{-webkit-tap-highlight-color:transparent}svg{display:block;flex:none}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}main:focus{outline:none}[hidden]{display:none!important}main{flex:1}.wrap{width:min(1160px,86%);margin-inline:auto}.skip{position:fixed;top:-100px;z-index:5;padding:10px;background:var(--paper)}.skip:focus{top:0}header{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}.bar,.brand,nav,.tools,.actions,.btn,.sectionTitle,.foot,.foot a,.filters,.meta,#openSearch,.icon,dialog form,.note,#results a{display:flex;align-items:center}.bar{height:var(--bar);justify-content:space-between;position:relative}.brand{font:700 1.51rem/1 Arial,sans-serif;letter-spacing:-1.15px;gap:9px}.brand svg{color:var(--blue)}nav{gap:clamp(24px,3.1vw,48px);position:absolute;left:50%;transform:translate(-50%);height:100%;white-space:nowrap}nav a{position:relative;font-size:.975rem;font-weight:500;color:var(--text);height:100%;display:grid;place-items:center}nav a[aria-current],nav a:hover,.foot a:hover,.icon:hover,#openSearch:hover,.meta a,aside a:hover{color:var(--blue)}nav a[aria-current]:after{content:"";height:2.5px;position:absolute;bottom:0;width:100%;background:var(--blue)}.tools{gap:17px}.icon{justify-content:center;width:36px;height:36px;border-radius:50%}.icon:hover{background:var(--wash)}#openSearch{height:36px;min-width:133px;border:1px solid var(--line);border-radius:9px;gap:8px;padding:0 8px 0 11px;color:var(--muted);font-size:.875rem}kbd{margin-left:auto;font:500 .75rem/1.45 system-ui;padding:0 5px;color:var(--muted);border-radius:4px;background:var(--wash);border:1px solid var(--line)}#menu,#theme svg:last-child,[data-theme=dark] #theme svg:first-child,#menu[aria-expanded=true] svg:first-child,#menu[aria-expanded=false] svg:last-child,#motion[data-paused=false] svg:last-child,#motion[data-paused=true] svg:first-child{display:none}[data-theme=dark] #theme svg:last-child{display:block}.hero{scroll-margin-top:var(--bar);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.heroInner{min-height:clamp(405px,34.2vw,490px);display:flex;align-items:center;position:relative}.hello{width:50%;position:relative;z-index:1;padding:55px 0}.kicker{display:flex;align-items:center;gap:12px;letter-spacing:.06em;font-size:1.04rem;color:var(--blue);font-weight:550}.kicker:before{content:"";width:30px;height:2px;background:var(--blue)}h1,h2{font-family:var(--serif);font-weight:700}.hello h1{font-size:clamp(3rem,4.85vw,4.75rem);letter-spacing:-.035em;line-height:1.26;margin:13px 0 19px;white-space:nowrap}.hello h1 em{font:italic 700 1.18em/.96 Georgia,Times New Roman,serif;color:var(--blue);letter-spacing:-.065em;margin-right:.09em}.intro{font-size:clamp(1rem,1.28vw,1.13rem);line-height:1.9;letter-spacing:.035em;color:var(--text);max-width:min(92%,25em);text-wrap:balance}.actions{margin-top:32px;gap:15px}.btn{display:inline-flex;justify-content:center;gap:9px;font-size:.97rem;font-weight:550;border-radius:9px;padding:0 21px;height:46px;border:1px solid var(--line);background:var(--paper);transition:background .2s,border-color .2s}.btn:hover{border-color:var(--blue);color:var(--blue)}.btn.primary{background:#2959ec;border-color:#2959ec;color:#fff;box-shadow:0 4px 9px #254fff1a}.btn.primary:hover{background:#1845d2}.plot{position:absolute;width:59.5%;aspect-ratio:660/420;right:-4%;top:50%;transform:translateY(-48%);isolation:isolate}.plot:before{content:"";position:absolute;inset:-35% -35% -30% -30%;z-index:-1;background:linear-gradient(to bottom,var(--line) 1px,transparent 1px),linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:32px 32px;opacity:.65;mask-image:radial-gradient(ellipse 48% 46% at 55% 52%,black,transparent)}#terrain{height:100%;width:100%;display:block;mask-image:linear-gradient(90deg,transparent 0%,black 16%,black 82%,transparent 100%)}#motion{position:absolute;right:7%;bottom:10.5%;width:29px;height:29px;border:1px solid var(--line);background:var(--paper);color:var(--muted)}#motion:hover{color:var(--blue);border-color:var(--blue)}.topics,.latest{padding-block:45px 64px;scroll-margin-top:var(--bar)}.sectionTitle{gap:15px;margin-bottom:24px}.sectionTitle h2{font-size:1.8rem;line-height:1.5;letter-spacing:.01em}.sectionTitle span{font:500 .78rem/1.4 ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--muted);padding-top:7px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:15px;padding:0 22px 23px;background:linear-gradient(var(--wash),var(--paper) 78%);transition:border-color .22s,transform .22s,box-shadow .22s}.art{display:flex;align-items:center;justify-content:center;position:relative;margin:0 -22px;height:clamp(123px,10vw,146px);color:var(--blue)}.art:before{content:"";position:absolute;inset:0;background:radial-gradient(var(--dots) .82px,transparent 1px);background-size:13px 13px;mask-image:linear-gradient(black 35%,transparent 100%);opacity:.8;z-index:-1}.figure{width:65%;height:75%;margin-top:6px;transition:transform .32s;filter:drop-shadow(0 8px 9px #2758ef0b)}.card h3{font:700 1.35rem/1.6 var(--serif);margin:2px 0 3px}.card p{font-size:.94rem;color:var(--text)}.card:hover{transform:translateY(-4px);border-color:var(--shade);box-shadow:0 10px 24px #2847980e}.card:hover .figure{transform:translateY(-2px) scale(1.07)}.card:hover h3{color:var(--blue)}.latest{padding-top:0}.note{padding:22px 4px;border-top:1px solid var(--line);justify-content:space-between;gap:16px}.note:hover strong{color:var(--blue)}.note p{color:var(--text);font-size:.94rem;margin-top:4px}time{color:var(--muted);font:.88rem ui-monospace,monospace;white-space:nowrap}.foot{border-top:1px solid var(--line);justify-content:space-between;padding:23px 0;color:var(--muted);font-size:.875rem}.foot a{gap:7px}.subview{padding-block:76px 100px;max-width:950px}.subview h1{font-size:clamp(2rem,4vw,3.1rem);margin:12px 0 30px}.subview .kicker{font:500 .9rem ui-monospace,monospace;letter-spacing:.12em}.about{max-width:760px}.about p:not(.kicker){color:var(--text);font-size:1.12rem;line-height:2;margin-bottom:20px}.about .btn{margin-top:12px}.filters{gap:8px;flex-wrap:wrap;margin-bottom:28px}.filters a{color:var(--text);padding:6px 15px;font-size:.94rem;border-radius:8px}.filters a[aria-current=true],.filters a:hover{background:var(--wash);color:var(--blue);box-shadow:inset 0 0 0 1px var(--shade)}#empty{padding:65px 0;text-align:center;border-top:1px solid var(--line)}#empty svg{margin:0 auto 18px;color:var(--blue)}#empty h2{font-weight:600;line-height:1.5;font-family:inherit;font-size:1.3rem}#empty p{margin:8px 0 20px;color:var(--muted)}#empty a{color:var(--blue);font-size:.94rem}dialog{margin:14vh auto 0;background:var(--paper);width:min(560px,91vw);max-height:72vh;border-radius:18px;padding:0;border:1px solid var(--line);color:var(--ink);box-shadow:0 18px 80px #0b184939}dialog::backdrop{background:#111b375c;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}dialog form{gap:12px;border-bottom:1px solid var(--line);padding:15px 18px;color:var(--muted)}dialog input{flex:1;outline:none!important;color:var(--ink)}#results{padding:10px;overflow:auto;max-height:calc(72vh - 76px)}#results p{color:var(--muted);text-align:center;padding:34px 4px}#results a{padding:12px;gap:12px;justify-content:space-between;border-radius:9px}#results a:hover,#results a:focus{background:var(--wash);color:var(--blue)}#results span{font-size:.85rem;color:var(--muted);white-space:nowrap}.reading{display:grid;grid-template-columns:minmax(0,760px) 190px;gap:7%;justify-content:center;padding:64px 0 90px}aside{position:sticky;top:110px;align-self:start;max-height:70vh;overflow:auto;border-left:1px solid var(--line);padding-left:20px;font-size:.9rem}aside a{display:block;color:var(--text);margin-top:10px}aside .indent{padding-left:14px}article{font-size:1.08rem;line-height:1.95;overflow-wrap:anywhere}article h1{font-size:clamp(2rem,4vw,2.8rem);line-height:1.4;margin:14px 0 32px}article p,article ul,article ol{margin:1.1em 0}article h2,article h3{margin-top:1.65em;scroll-margin-top:100px}article img{max-width:100%;height:auto}article .meta{gap:20px;font-size:.95rem}article .summary,article blockquote{color:var(--text);border-left:3px solid var(--shade);padding-left:16px;margin-left:0}article a{color:var(--blue)}article code{font-size:.9em}article :not(pre)>code{background:var(--wash);padding:.15em .32em;border-radius:5px}article pre{padding:20px;overflow:auto;line-height:1.65;border-radius:12px}.copy{float:right;color:#fff;font-size:.85rem}article table{border-collapse:collapse;display:block;overflow:auto}article td,article th{padding:6px 12px;border:1px solid var(--line)}@media(max-width:1050px){.wrap{width:90%}.cards{gap:14px}.card{padding:0 16px 18px}.card p{font-size:.89rem}.card h3{font-size:1.22rem}.heroInner{min-height:380px}.art{height:117px}.tools{gap:9px}nav{gap:23px}}@media(max-width:900px){:root{--bar: 68px}.brand{font-size:1.31rem;gap:6px}.brand svg{width:34px}#openSearch{min-width:0;padding:0;border:0;justify-content:center;width:36px;color:var(--ink)}#openSearch svg{width:21px;height:21px}#openSearch span,kbd{display:none}.cards{grid-template-columns:repeat(2,1fr);gap:18px}.art{height:136px}.card{padding:0 22px 23px}.card h3{font-size:1.32rem}.card p{font-size:.96rem}.reading{display:block}aside{display:none}.hello h1{font-size:5.6vw}.intro{font-size:1rem;max-width:97%}.plot{width:56%;right:-5%}.heroInner{min-height:355px}.hello{padding:42px 0}}@media(max-width:720px){:root{--bar: 62px}.wrap{width:89.5%}.tools{gap:4px}#menu{display:flex}.brand svg{width:32px}nav{display:none;left:0;transform:none;top:calc(100% + 1px);height:auto;box-shadow:0 22px 28px #0e1f4d12;padding:10px 5.25vw 17px;margin-left:-5.25vw;width:100vw;background:var(--paper);border-bottom:1px solid var(--line)}nav.open{display:block}nav a{height:46px;justify-content:start}nav a[aria-current]:after{display:none}.heroInner{display:block;padding:0}.hello{width:100%;padding:42px 0 0}.kicker{font-size:.95rem}.hello h1{font-size:clamp(2rem,10.4vw,3.65rem);margin:12px 0 13px}.intro{max-width:27em;line-height:1.8;letter-spacing:.01em}.actions{margin-top:22px;gap:12px}.btn{height:43px;padding:0 17px;font-size:.92rem}.plot{position:relative;transform:none;width:109%;max-width:505px;margin:5px auto 1px;right:auto;left:50%;transform:translate(-50%)}#motion{right:6%;bottom:9%}.topics,.latest{padding:28px 0 38px}.sectionTitle{margin-bottom:17px;gap:12px}.sectionTitle h2{font-size:1.48rem}.sectionTitle span{font-size:.75rem}.cards{gap:12px}.art{height:clamp(94px,25vw,133px);margin:0 -13px}.card{padding:0 13px 16px;border-radius:12px}.card h3{font-size:1.12rem}.card p{font-size:.82rem}.figure{width:78%}.filters{gap:5px}.filters a{font-size:.875rem;padding:6px 10px}.subview{padding-top:40px}.foot{padding-block:20px}.note{align-items:start;flex-direction:column;gap:8px}.reading{padding-top:36px}}@media(max-width:385px){.cards{gap:9px}.card{padding:0 10px 14px}.card p{font-size:.8rem;letter-spacing:-.02em}.card h3{font-size:1.05rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.lessonID{font-size:.85rem;font-weight:500;color:var(--blue);margin-right:14px;white-space:nowrap}.reading-progress{height:2px;background:var(--blue);position:fixed;top:var(--bar);left:0;width:100%;z-index:5;transform:scaleX(0);transform-origin:left}.reading{max-width:1088px;grid-template-columns:minmax(0,744px) 246px;column-gap:clamp(40px,6vw,90px);padding:55px 0 75px}article{min-width:0}.crumbs,.byline,.byline span,.byline time,.size-controls,.lesson-list strong,.end-nav,.end-nav>a:first-child{display:flex;align-items:center}.crumbs{font-size:.9rem;line-height:1.6;color:var(--text);gap:12px}.crumbs span{color:var(--shade)}.crumbs a{font-weight:600}article h1,article h2,article h3{font-family:Georgia,Songti SC,STSong,"Noto Serif CJK SC",SimSun,serif;letter-spacing:-.025em;text-wrap:balance}article h1{font-size:clamp(2rem,3.3vw,2.75rem);margin:17px 0 16px}.byline{gap:22px;color:var(--muted);padding-bottom:22px;margin-bottom:30px;border-bottom:1px solid var(--line)}.byline span,.byline time{font-weight:400;line-height:1.5;font-family:inherit;font-size:.9rem;gap:7px}.size-controls{margin-left:auto;gap:4px}.size-controls button{font:500 1rem Georgia,serif;width:35px;height:31px;border-radius:6px;color:var(--text)}.size-controls button+button{font-size:1.15rem}.size-controls button:disabled{opacity:.35;cursor:default}.size-controls button:enabled:hover{background:var(--wash);color:var(--blue)}.prose{font-size:var(--reading-size, 1.125rem);line-height:1.96;letter-spacing:.01em;color:color-mix(in srgb,var(--ink) 85%,var(--text))}.prose h2{font-size:1.49em;line-height:1.48;margin:1.72em 0 .6em;color:var(--ink)}.prose h3{font-size:1.17em}.prose p,.prose ul,.prose ol{margin:1em 0}.prose li{margin:.5em 0}.prose ul,.prose ol{padding-left:1.4em}.prose li::marker{color:var(--blue)}.prose strong{color:var(--ink)}.prose a:hover,.end-nav a:hover,.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}.prose pre{font-size:.96em;line-height:1.65;margin-block:20px}.prose code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.prose blockquote{border-left:3px solid var(--blue);background:var(--wash);margin:26px 0;border-radius:0 10px 10px 0;padding:14px 20px}.prose blockquote p{margin:0}.prose table{display:table;width:100%;font-size:.9em;line-height:1.75;margin:24px 0;text-align:left}.prose td,.prose th{padding:11px 14px;vertical-align:top}.prose th{background:var(--wash)}.prose td:first-child{font-weight:600}aside{border:0;padding:0;top:calc(var(--bar) + 48px);max-height:calc(100dvh - var(--bar) - 80px);scrollbar-width:thin}aside strong{display:block;color:var(--ink);font-size:.96rem;margin:0 0 12px;gap:8px}aside svg{color:var(--blue)}aside a{font-size:.9rem;margin:0;line-height:1.6}.lesson-list{margin-bottom:32px;border-bottom:1px solid var(--line);padding-bottom:22px}.lesson-list a{display:flex;gap:12px;align-items:center;border-radius:7px;padding:9px 12px;margin:2px 0}.lesson-list a span{font:500 .83rem ui-monospace,monospace;color:var(--muted)}.lesson-list a[aria-current],.lesson-list a:hover{background:var(--wash);color:var(--blue)}.lesson-list a[aria-current] span{color:inherit}.toc a{padding:7px 0 7px 15px;border-left:2px solid var(--line)}.toc a.indent{padding-left:30px;font-size:.85rem}.toc a[aria-current]{color:var(--blue);border-color:currentColor}article details{padding:14px 0;border-bottom:1px solid var(--line);font-size:.96em}article summary{cursor:pointer;font-weight:550;line-height:1.7;padding:3px 0}article summary::marker{color:var(--blue)}article details[open] summary{color:var(--blue)}article details p{color:var(--text);margin:9px 0}.compact-toc{display:none}.end-nav{justify-content:space-between;border-top:1px solid var(--line);margin-top:52px;padding-top:24px;font-size:.95rem;gap:14px}.end-nav>a:first-child{gap:7px;color:var(--text);white-space:nowrap}.end-nav a+a{text-align:right}.end-nav small{display:block;color:var(--muted)}.lab{isolation:isolate;position:relative;overflow:hidden;margin:26px 0 32px;border:1px solid var(--line);border-radius:14px;background:var(--wash);font-size:1rem;line-height:1.65}.lab:before{content:"";inset:0;position:absolute;z-index:-1;background:radial-gradient(var(--dots) .9px,transparent 1px);background-size:14px 14px;mask-image:linear-gradient(black 32%,transparent)}.lab-top,.lab-switches{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lab-top{justify-content:space-between;margin:20px 24px 0}.lab-top strong{font-weight:600}.lab-top small{font-size:.84rem;color:var(--muted)}.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;margin:18px 6% 22px;position:relative}.lab-grid>*{text-align:center;padding:10px 4px;min-width:0;font-size:.97rem;font-weight:600;border:1px solid var(--shade);border-radius:9px;color:var(--ink);background:var(--paper);box-shadow:0 3px 6px #1945ab08}.lab-grid small{display:block;font-weight:400;font-size:.83rem;color:var(--muted)}.lab-grid .hub{grid-column:2;position:relative;background:#2959ec;color:#fff;border-color:transparent;box-shadow:0 4px 10px #2049d324}.lab-grid .hub small{color:#e4edff}.lab-grid .hub:after{content:"";position:absolute;height:17px;top:100%;width:1px;background:var(--blue);left:50%}.lab-grid .wires{grid-column:1/-1;margin:16px calc((100% - 24px) / 6) 12px;position:relative;border:1px solid var(--blue);border-bottom:0;border-radius:6px 6px 0 0;background:none;box-shadow:none;height:14px;padding:0}.lab-grid .wires:before{position:absolute;top:0;left:50%;height:14px;width:1px;background:var(--blue);content:""}.lab-grid .wires:after{content:"";position:absolute;top:12px;left:-3px;width:calc(100% + 6px);height:6px;background:radial-gradient(circle at 3px,var(--blue) 2.7px,transparent 3px),radial-gradient(circle at center,var(--blue) 2.7px,transparent 3px),radial-gradient(circle at calc(100% - 3px),var(--blue) 2.7px,transparent 3px)}.lab-grid button:hover,.lab-grid button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.lab-grid button[aria-pressed=true] small{color:inherit}.lab .caption{padding:14px 22px;background:var(--paper);border-top:1px solid var(--line);color:var(--text);font-size:.93rem}.lab-switches{padding:18px 5% 12px;gap:8px;justify-content:center}.lab-switches button{font-size:.88rem;border:1px solid var(--line);border-radius:7px;padding:6px 12px;background:var(--paper);color:var(--text)}.lab-switches button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 4% 22px}.states div{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px 6px;text-align:center;font-size:.91rem;font-weight:550}.states small{display:block;font-size:.83rem;color:var(--blue);font-weight:400}.states .off small{color:var(--muted)}.states .wait small{color:light-dark(#955400,#f3c36d)}@media(max-width:950px){.reading{display:block;max-width:735px;padding-top:38px}.reading aside{display:none}.compact-toc{display:block;font-size:.93rem;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:20px}.compact-toc a{display:block;padding:4px 0 4px 15px}.byline{margin-bottom:20px}}@media(max-width:600px){.reading{padding-top:28px}.crumbs{font-size:.84rem;gap:8px}.byline{gap:14px;padding-bottom:15px}.byline span,.byline time{font-size:.8rem;gap:5px}article h1{font-size:clamp(1.58rem,7vw,2.15rem)}article h1 span{display:inline-block;max-width:100%}.prose{font-size:var(--reading-size, 1.0625rem);line-height:1.93}.prose h2{font-size:1.35em}.prose td,.prose th{padding:8px 7px}.prose table{font-size:.84em}.lab-top{margin:14px 13px 0;gap:3px}.lab-top small{font-size:.78rem}.lab-grid{margin:14px 10px 18px;gap:0 6px}.lab-grid>*{font-size:.82rem}.lab-grid small{font-size:.73rem}.lab-grid .wires{margin-inline:calc((100% - 12px) / 6)}.lab .caption{font-size:.87rem;padding:13px}.lab-switches{padding:12px 8px;gap:6px}.lab-switches button{font-size:.81rem;padding:6px}.states{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.end-nav{font-size:.86rem}.size-controls{gap:0}.size-controls button{width:30px}.note strong{line-height:1.8}}.prose pre{position:relative;padding-top:42px}.prose .copy{position:absolute;right:16px;top:8px;padding:2px 6px;border-radius:5px;background:#ffffff18}.prose .copy:hover{background:#ffffff36}
+</style></head> <body data-home="yes"> <a class="skip" href="#main">跳到正文</a> <header> <div class="wrap bar"> <a class="brand" href="#home" aria-label="Mo Notes 首页"><svg aria-hidden="true" viewBox="0 0 44 38" width="40" height="36" fill="currentColor"><path d="M1 32 11 6h8L9 32zM13 32 23 6h8L21 32zM25 32l7.7-20L41 32z"></path></svg>Mo Notes</a> <nav aria-label="主导航" id="nav"> <a data-nav="home" href="#home"> 首页 </a><a data-nav="topics" href="#topics"> 学习专题 </a><a data-nav="archive" href="#archive"> 笔记归档 </a><a data-nav="about" href="#about"> 关于我 </a> </nav> <div class="tools"> <button id="openSearch" aria-label="搜索笔记和专题" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 21l-5-5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"></path> </svg><span>搜索</span><kbd>⌘ K</kbd></button> <button class="icon" id="theme" aria-label="切换深色模式"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 13A9.2 9.2 0 0 1 11 3a9.25 9.25 0 1 0 10 10Z"></path> </svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"></path> </svg></button> <button class="icon" id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 6h18M3 12h18M3 18h18"></path> </svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 5l14 14M19 5 5 19"></path> </svg></button> </div> </div> </header> <main id="main" tabindex="-1"> <div id="homeView"> <section class="hero" id="home"> <div class="wrap heroInner"> <div class="hello"> <p class="kicker">你好，我是 Mo</p> <h1><em>AI</em> 与技术笔记</h1> <p class="intro">从大模型原理到 Agent 开发，记录我读论文、拆源码、做实验的过程。</p> <div class="actions"> <a class="btn primary" href="#topics"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"></path> </svg>浏览专题</a><a class="btn" href="#archive"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3"></path> </svg>全部笔记</a> </div> </div> <div class="plot"> <canvas id="terrain" width="1200" height="780" aria-label="用点和线绘制的三维函数曲面"></canvas> <button id="motion" class="icon" aria-label="暂停曲面动画"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 5v14M16 5v14"></path> </svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M6 4v16l13-8z"></path> </svg></button> </div> </div> </section> <section class="wrap topics" id="topics"> <div class="sectionTitle"><h2>学习专题</h2><span>TOPICS</span></div> <div class="cards"> <a class="card" href="#archive/llm"> <div class="art"> <svg class="figure" viewBox="0 0 180 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"> <defs> <linearGradient id="wash-llm" x1=".1" x2=".75" y2="1"> <stop stop-color="var(--paper)"></stop><stop offset="1" stop-color="var(--tint)"></stop> </linearGradient> </defs> <g transform="translate(0 41)"> <path d="M36 31l54-23 54 23v4L90 59 36 35Z" fill="var(--shade)"></path> <path d="M36 31l54-23 54 23-54 24Z" fill="url(#wash-llm)"></path> <g stroke-width=".65" opacity=".57"> <path d="M42.75 28.125l54 24M137.25 28.125l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M49.5 25.25l54 24M130.5 25.25l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M56.25 22.375l54 24M123.75 22.375l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M63 19.5l54 24M117 19.5l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M69.75 16.625l54 24M110.25 16.625l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M76.5 13.75l54 24M103.5 13.75l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M83.25 10.875l54 24M96.75 10.875l-54 24"></path> </g> <path d="M90 55v4"></path> </g><g transform="translate(0 24)"> <path d="M36 31l54-23 54 23v4L90 59 36 35Z" fill="var(--shade)"></path> <path d="M36 31l54-23 54 23-54 24Z" fill="url(#wash-llm)"></path> <g stroke-width=".65" opacity=".57"> <path d="M42.75 28.125l54 24M137.25 28.125l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M49.5 25.25l54 24M130.5 25.25l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M56.25 22.375l54 24M123.75 22.375l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M63 19.5l54 24M117 19.5l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M69.75 16.625l54 24M110.25 16.625l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M76.5 13.75l54 24M103.5 13.75l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M83.25 10.875l54 24M96.75 10.875l-54 24"></path> </g> <path d="M90 55v4"></path> </g><g transform="translate(0 7)"> <path d="M36 31l54-23 54 23v4L90 59 36 35Z" fill="var(--shade)"></path> <path d="M36 31l54-23 54 23-54 24Z" fill="url(#wash-llm)"></path> <g stroke-width=".65" opacity=".57"> <path d="M42.75 28.125l54 24M137.25 28.125l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M49.5 25.25l54 24M130.5 25.25l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M56.25 22.375l54 24M123.75 22.375l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M63 19.5l54 24M117 19.5l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M69.75 16.625l54 24M110.25 16.625l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M76.5 13.75l54 24M103.5 13.75l-54 24"></path> </g><g stroke-width=".65" opacity=".57"> <path d="M83.25 10.875l54 24M96.75 10.875l-54 24"></path> </g> <path d="M90 55v4"></path> </g><g stroke-width=".8" opacity=".72" stroke-dasharray="2.5 3"> <path d="M36 30V74M144 30V74M90 57V97"></path> </g>     </svg> </div>  <h3>大模型原理</h3> <p>模型架构、训练与推理</p>  </a><a class="card" href="#archive/agent"> <div class="art"> <svg class="figure" viewBox="0 0 180 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"> <defs> <linearGradient id="wash-agent" x1=".1" x2=".75" y2="1"> <stop stop-color="var(--paper)"></stop><stop offset="1" stop-color="var(--tint)"></stop> </linearGradient> </defs>   <path stroke-dasharray="3 3" opacity=".7" d="M89 10v84M21 60 89 22l70 38-70 34ZM21 60h138"></path> <g> <path d="M90 54L36 60" stroke-width="1.6"></path> <circle cx="36" cy="60" r="12" fill="url(#wash-agent)"></circle> <circle cx="36" cy="60" r="8.5" stroke-width=".75"></circle> <circle cx="36" cy="60" r="2.5" fill="currentColor"></circle> </g><g> <path d="M90 54L90 21" stroke-width="1.6"></path> <circle cx="90" cy="21" r="12" fill="url(#wash-agent)"></circle> <circle cx="90" cy="21" r="8.5" stroke-width=".75"></circle> <circle cx="90" cy="21" r="2.5" fill="currentColor"></circle> </g><g> <path d="M90 54L144 60" stroke-width="1.6"></path> <circle cx="144" cy="60" r="12" fill="url(#wash-agent)"></circle> <circle cx="144" cy="60" r="8.5" stroke-width=".75"></circle> <circle cx="144" cy="60" r="2.5" fill="currentColor"></circle> </g><g> <path d="M90 54L90 85" stroke-width="1.6"></path> <circle cx="90" cy="85" r="12" fill="url(#wash-agent)"></circle> <circle cx="90" cy="85" r="8.5" stroke-width=".75"></circle> <circle cx="90" cy="85" r="2.5" fill="currentColor"></circle> </g><path d="M90 32l23 12v23L90 79 67 67V44Z" fill="var(--tint)"></path> <path d="m67 44 23 12 23-12-23-12Z" fill="url(#wash-agent)"></path> <path d="M90 56v23l23-12V44Z" fill="var(--shade)"></path> <path stroke-width=".7" opacity=".65" d="M93 55v22"></path><path stroke-width=".7" opacity=".65" d="M96.2 53.3v22"></path><path stroke-width=".7" opacity=".65" d="M99.4 51.6v22"></path><path stroke-width=".7" opacity=".65" d="M102.6 49.9v22"></path><path stroke-width=".7" opacity=".65" d="M105.8 48.2v22"></path><path stroke-width=".7" opacity=".65" d="M109 46.5v22"></path>   </svg> </div>  <h3>Agent 开发</h3> <p>智能体架构与工具调用</p>  </a><a class="card" href="#archive/papers"> <div class="art"> <svg class="figure" viewBox="0 0 180 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"> <defs> <linearGradient id="wash-papers" x1=".1" x2=".75" y2="1"> <stop stop-color="var(--paper)"></stop><stop offset="1" stop-color="var(--tint)"></stop> </linearGradient> </defs>    <g transform="translate(21 40) skewY(-17) scale(1 .59)"> <g transform="translate(14 18)"> <path d="M14 0h84l14 13v81H14Z" fill="url(#wash-papers)" stroke-width="1.5"></path> <path d="M98 0v14h14M14 94h98"></path> </g><g transform="translate(7 9)"> <path d="M14 0h84l14 13v81H14Z" fill="url(#wash-papers)" stroke-width="1.5"></path> <path d="M98 0v14h14M14 94h98"></path> </g><g transform="translate(0 0)"> <path d="M14 0h84l14 13v81H14Z" fill="url(#wash-papers)" stroke-width="1.5"></path> <path d="M98 0v14h14M14 94h98"></path> </g> <path d="M27 15h41M27 22h53" stroke-width="2"></path> <path d="M27 33h36v31H27Z" fill="var(--tint)"></path> <path d="M30 56q5-19 11-8t10-3 9-7M30 58h30"></path> <path d="M72 34h26"></path><path d="M72 41h26"></path><path d="M72 48h26"></path><path d="M72 55h26"></path><path d="M72 62h26"></path> <path d="M27 74h71M27 81h52"></path> </g>   </svg> </div>  <h3>论文研读</h3> <p>论文精读与实验复现</p>  </a><a class="card" href="#archive/engineering"> <div class="art"> <svg class="figure" viewBox="0 0 180 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"> <defs> <linearGradient id="wash-engineering" x1=".1" x2=".75" y2="1"> <stop stop-color="var(--paper)"></stop><stop offset="1" stop-color="var(--tint)"></stop> </linearGradient> </defs>     <g transform="translate(39 8) skewY(10)"> <path d="M2 4h99v68L92 78H-6V10Z" fill="var(--shade)"></path> <path d="m-5 10 8-6h98l-9 6Z" fill="var(--paper)"></path> <rect x="-6" y="10" width="98" height="68" rx="4" fill="url(#wash-engineering)"></rect> <path d="M-6 24h98m0 1 9-6M92 12l9-7"></path> <circle cx="3" cy="17" r="1.3" fill="currentColor"></circle><circle cx="9" cy="17" r="1.3" fill="currentColor"></circle><circle cx="15" cy="17" r="1.3" fill="currentColor"></circle> <path d="m29 39-13 11 13 10m25-21 13 11-13 10M47 35 36 65" stroke-width="2.6"></path> <path stroke-width=".6" d="M94 30l5-3"></path><path stroke-width=".6" d="M94 34l5-3"></path><path stroke-width=".6" d="M94 38l5-3"></path><path stroke-width=".6" d="M94 42l5-3"></path><path stroke-width=".6" d="M94 46l5-3"></path><path stroke-width=".6" d="M94 50l5-3"></path><path stroke-width=".6" d="M94 54l5-3"></path><path stroke-width=".6" d="M94 58l5-3"></path><path stroke-width=".6" d="M94 62l5-3"></path><path stroke-width=".6" d="M94 66l5-3"></path> </g>  </svg> </div>  <h3>工程实践</h3> <p>源码解析与开发经验</p>  </a> </div> </section> <section class="wrap latest"> <div class="sectionTitle">  <h2>最近更新</h2> <span>RECENT</span>  </div> <a href="/mo-notes-web/notes/cordis-01/" class="note"> <strong> <span class="lessonID">第 1 课</span> Cordis 的设计思想与系统组装 </strong> <time>2026-12-17</time> </a><a href="/mo-notes-web/notes/cordis-02/" class="note"> <strong> <span class="lessonID">第 2 课</span> Cordis 的动态运行机制 </strong> <time>2026-12-17</time> </a> </section> </div> <div class="wrap subview" id="archiveView" hidden> <p class="kicker">ARCHIVE</p><h1>笔记归档</h1> <div class="filters" aria-label="按专题筛选"> <a href="#archive" data-filter="">全部</a> <a href="#archive/llm" data-filter="llm"> 大模型原理 </a><a href="#archive/agent" data-filter="agent"> Agent 开发 </a><a href="#archive/papers" data-filter="papers"> 论文研读 </a><a href="#archive/engineering" data-filter="engineering"> 工程实践 </a> </div> <div id="notes"> <a href="/mo-notes-web/notes/cordis-01/" class="note" data-topic="agent">  <div> <strong> <span class="lessonID">第 1 课</span> Cordis 的设计思想与系统组装 </strong> <p>把一个 Agent 想成一家软件公司。换掉模型供应商时，哪些部门要跟着改？</p> </div> <time>2026-12-17</time>  </a><a href="/mo-notes-web/notes/cordis-02/" class="note" data-topic="agent">  <div> <strong> <span class="lessonID">第 2 课</span> Cordis 的动态运行机制 </strong> <p>拔掉一个插件，观察哪些模块停下来，哪些还能工作，以及恢复时谁来收拾旧资源。</p> </div> <time>2026-12-17</time>  </a> </div> <div id="empty"> <svg aria-hidden="true" width="37" height="37" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"></path> </svg><h2>还没有公开笔记</h2><p>下一篇笔记，正在路上。</p><a href="#topics">浏览其他专题</a> </div> </div> <div class="wrap subview about" id="aboutView" hidden> <p class="kicker">ABOUT</p><h1>你好，我是 Mo。</h1> <p>我是一名算法工程师。这个网站用来整理我的 AI 学习笔记和工程实践。</p> <p>
+我关心大模型如何工作，也喜欢从源码入手，看看一个 Agent 怎样调用工具、保留上下文，完成一次对话。
+</p> <a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/moliq1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.19 1.19a11.1 11.1 0 0 1 5.82 0c2.21-1.51 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.41.36.79 1.07.79 2.15v3.22c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"></path> </svg>GitHub</a> </div> <script>// Project a sampled height field. Paint from back to front to hide the far slopes.
+(() => {
+  const c = document.querySelector('#terrain'),
+    ctx = c.getContext('2d'),
+    toggle = document.querySelector('#motion');
+  if (!ctx) {
+    toggle.hidden = true;
+    return;
+  }
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let running = !motion.matches,
+    visible = true,
+    frame = 0,
+    phase = 0,
+    last = 0,
+    width = 0,
+    height = 0;
+  const cols = 164,
+    rows = 92;
+  const grid = Array.from({ length: rows + 1 }, () => new Float32Array((cols + 1) * 2));
+  function draw() {
+    if (!width || !height) return;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const ink = dark ? '126,165,255' : '32,83,235';
+    const paper = dark ? '#10151f' : '#ffffff';
+    ctx.setTransform(width / 660, 0, 0, height / 420, 0, 0);
+    ctx.clearRect(0, 0, 660, 420);
+    const line = (x, y, X, Y) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(X, Y);
+      ctx.stroke();
+    };
+    const dot = (x, y, r) => {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    const cloud = (color, alpha) => 'rgba(' + color + ',' + alpha + ')';
+    ctx.strokeStyle = cloud(ink, 0.22);
+    ctx.lineWidth = 0.8;
+    for (const [x, y] of [
+      [94, 91],
+      [571, 70],
+      [595, 325],
+      [120, 370],
+      [330, 47],
+    ]) {
+      line(x - 4, y, x + 4, y);
+      line(x, y - 4, x, y + 4);
+    }
+    const a = Math.sin(phase),
+      b = Math.cos(phase * 0.7);
+    let summit = 420,
+      peakX = 0;
+    for (let j = 0; j <= rows; j++) {
+      const row = grid[j],
+        v = j / rows,
+        z = 2 * v - 1;
+      for (let i = 0; i <= cols; i++) {
+        const u = i / cols,
+          x = u * 2 - 1;
+        const sx = 330 + 253 * x + 82 * z;
+        const h =
+          176 * Math.exp(-((x - 0.16 - 0.07 * a) ** 2 * 8.8 + (z + 0.22) ** 2 * 6.2)) +
+          93 * Math.exp(-((x + 0.58) ** 2 * 10 + (z + 0.08 + 0.08 * b) ** 2 * 7)) +
+          90 * Math.exp(-((x - 0.58) ** 2 * 13 + (z - 0.51) ** 2 * 7)) -
+          41 * Math.exp(-((x + 0.23) ** 2 * 14 + (z - 0.29) ** 2 * 9)) +
+          11 * Math.sin(7 * x + 3 * z + phase * 0.7) * Math.cos(z * 3 + phase * 0.6);
+        const sy = 253 + 89 * z - 28 * x - h;
+        row[i * 2] = sx;
+        row[i * 2 + 1] = sy;
+        if (sy < summit) {
+          summit = sy;
+          peakX = sx;
+        }
+      }
+    }
+    for (let j = 0; j <= rows; j++) {
+      const row = grid[j],
+        prev = grid[j - 1],
+        v = j / rows;
+      if (j) {
+        ctx.beginPath();
+        for (let i = 0; i <= cols; i++) ctx.lineTo(row[2 * i], row[2 * i + 1]);
+        ctx.lineTo(row[2 * cols], 415);
+        ctx.lineTo(row[0], 415);
+        ctx.closePath();
+        ctx.fillStyle = paper;
+        ctx.fill();
+        ctx.beginPath();
+        for (let i = 0; i <= cols; i += 2) {
+          ctx.moveTo(row[2 * i], row[2 * i + 1]);
+          ctx.lineTo(prev[2 * i], prev[2 * i + 1]);
+        }
+        ctx.lineWidth = 0.62;
+        ctx.strokeStyle = cloud(ink, 0.37);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      for (let i = 0; i <= cols; i++) ctx.lineTo(row[2 * i], row[2 * i + 1]);
+      ctx.strokeStyle = cloud(ink, j % 4 === 0 ? 0.78 : 0.54);
+      ctx.lineWidth = j % 4 === 0 ? 0.85 : 0.57;
+      ctx.stroke();
+      ctx.fillStyle = cloud(ink, 0.94);
+      ctx.beginPath();
+      for (let i = 0; i <= cols; i++) {
+        const r = i % 8 === 0 && j % 8 === 0 ? 1.32 : 0.87;
+        ctx.moveTo(row[i * 2] + r, row[i * 2 + 1]);
+        ctx.arc(row[i * 2], row[i * 2 + 1], r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+    ctx.fillStyle = cloud(ink, 0.96);
+    ctx.strokeStyle = cloud(ink, 0.6);
+    ctx.lineWidth = 1;
+    dot(peakX, summit, 3.7);
+    ctx.beginPath();
+    ctx.moveTo(peakX, summit);
+    ctx.lineTo(peakX + 29, summit - 29);
+    ctx.lineTo(peakX + 64, summit - 29);
+    ctx.stroke();
+    ctx.font = 'italic 18px Georgia, serif';
+    ctx.fillText('f (x, y)', peakX + 70, summit - 24);
+    ctx.setLineDash([3, 4]);
+    line(206, 240, 206, 118);
+    line(490, 285, 490, 166);
+    ctx.setLineDash([]);
+    for (const [x, y] of [
+      [206, 118],
+      [490, 166],
+    ]) {
+      ctx.fillStyle = cloud(ink, 0.15);
+      dot(x, y, 8);
+      ctx.fillStyle = cloud(ink, 0.98);
+      dot(x, y, 3.5);
+    }
+  }
+  function resize() {
+    const d = Math.min(2.5, Math.max(1.6, devicePixelRatio));
+    width = c.width = Math.round(c.clientWidth * d);
+    height = c.height = Math.round(c.clientHeight * d);
+    draw();
+  }
+  function tick(t) {
+    if (t - last > 48) {
+      phase += Math.min(85, t - last) * 0.00052;
+      last = t;
+      draw();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    toggle.dataset.paused = String(!running);
+    toggle.title = running ? '暂停曲面动画' : '播放曲面动画';
+    toggle.setAttribute('aria-label', toggle.title);
+    if (visible && running && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  toggle.onclick = () => {
+    running = !running;
+    sync();
+  };
+  motion.onchange = () => {
+    running = !motion.matches;
+    sync();
+  };
+  new MutationObserver(draw).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+  new ResizeObserver(resize).observe(c);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    sync();
+  }).observe(c);
+  document.addEventListener('visibilitychange', sync);
+  resize();
+  sync();
+})();
+</script> </main> <footer> <div class="wrap foot"> <span>© 2026 Mo Notes</span> <a href="https://github.com/moliq1" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.19 1.19a11.1 11.1 0 0 1 5.82 0c2.21-1.51 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.41.36.79 1.07.79 2.15v3.22c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"></path> </svg> GitHub</a> </div> </footer> <dialog id="search" aria-label="搜索笔记和专题"> <form method="dialog"> <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 21l-5-5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"></path> </svg><input type="search" id="query" aria-label="搜索词" placeholder="搜索笔记、专题或关键词…" autocomplete="off" autofocus> <button aria-label="关闭搜索" class="icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 5l14 14M19 5 5 19"></path> </svg></button> </form> <div id="results" aria-live="polite"></div> </dialog> <script id="catalog" type="application/json">{"topics":[{"id":"llm","name":"大模型原理","desc":"模型架构、训练与推理","keywords":"LLM Transformer attention 注意力 语言模型"},{"id":"agent","name":"Agent 开发","desc":"智能体架构与工具调用","keywords":"Harness MCP Skills 智能体 框架"},{"id":"papers","name":"论文研读","desc":"论文精读与实验复现","keywords":"paper research 研究"},{"id":"engineering","name":"工程实践","desc":"源码解析与开发经验","keywords":"编程 Python TypeScript 源码 部署"}],"index":[{"title":"Cordis 的设计思想与系统组装","topic":"agent","slug":"cordis-01","href":"/mo-notes-web/notes/cordis-01/","date":"2026-12-17","description":"把一个 Agent 想成一家软件公司。换掉模型供应商时，哪些部门要跟着改？","text":"cordis 的设计思想与系统组装 agent 开发 把一个 agent 想成一家软件公司。换掉模型供应商时，哪些部门要跟着改？ cordis deepseek harness namidsh pi 依赖注入    \n                          \n                  \n                                                    \n            \n                   \n         \n                                                   \n            \n   \n\n写第一个 agent 时，我会先把模型、工具、会话传给主循环。问一句“现在几点？”，能调到时钟工具，再把答案说出来，就算跑通了。\n\n后来我想给这个程序加一个离线演示模式。没有 api key 时用模拟模型，有 key 时用 deepseek。**切换模型的判断，应该写在主循环的哪一行？**\n\n读完 namidsh，我的答案是，主循环里一行也不用加。先看看它能从哪里拿到模型。\n\n## 把 agent 想成一家软件公司\n\n假设你负责给客户交付功能。你需要模型组分析问题，工具组查询时间，会话组保存记录。第一次合作时，你可能会直接记下三个同事的联系方式。人员一换，就得挨个更新。\n\n换一种做法。公司有一个内部办公平台，你只要找到“模型服务”，就能提交请求。今天谁值班、背后接的是哪家模型，由模型组安排。你仍然要知道请求和结果长什么样，但可以不关心它怎样连接供应商。\n\n\u003cdiv data-lab=\"services\">\u003c/div>\n\n把这个比喻翻译回代码，有五个词需要分清。\n\n| 概念 | 在公司里 | 在程序里 |\n| --- | --- | --- |\n| runtime | 管理系统 | 安装插件、跟踪依赖、安排启停 |\n| plugin | 部门 | 一段可以挂载和卸载的功能 |\n| service | 部门提供的能力 | 其他插件可以调用的接口 |\n| context | 员工的办公平台 | 当前插件访问服务、订阅事件的入口 |\n| inject | 开工条件 | 声明这个插件需要哪些服务 |\n\n## 插件装进去，服务露出来\n\n一个部门可以提供好几种能力，也可以只给别的部门补充资源。插件和服务同样可以分开理解。\n\n以查时间为例，工具管理插件负责维护工具清单，并给其他插件提供 `ctx.tools`。时钟插件启动之后，往清单里登记一个叫 `get_time` 的工具。它不需要再占一个叫 `ctx.clock` 的服务名。\n\n这时撤掉时钟插件，清单里会少一项。文件读取工具仍然可以使用。可如果撤掉整个工具管理服务，连登记清单的地方都没了。这个区别会贯穿第二课。\n\n## 从手动传参到声明依赖\n\n小程序里，手动组装很直接。下面两段都是示意代码，重点看谁负责准备依赖。\n\n```js\nconst llm = usemock ? new mockmodel() : new deepseekmodel()\nconst tools = new tools()\nconst sessions = new sessions()\nconst loop = new agentloop(llm, tools, sessions)\n```\n\n这里已经用到了依赖注入。主循环接收外面准备好的对象。程序再大一些，如果多个入口都要重复处理初始化顺序、等待和卸载，这些工作就很适合交给框架。\n\n```js\nctx.plugin(llm)\nctx.plugin(tools)\nctx.plugin(session)\nctx.plugin(agentloop)\n```\n\n四行看起来只是换了写法。真正的变化藏在 agentloop 自己的声明里。\n\n```js\nstatic inject = ['llm', 'tools', 'sessions', 'systemprompt']\n```\n\n把它读成一句话就够了。“等模型、工具、会话和系统提示词服务都准备好，再启动我。” 上面的简化示例少装了一个系统提示词插件。照这个声明运行，主循环就会等在那里。**已经登记，不等于已经启动。**\n\n### ctx.llm 到底指向谁？\n\n在 namidsh 里，`ctx.llm` 指向模型运行时。deepseek 和离线模拟模型各自提供一个适配器，登记到运行时。主循环调用 `ctx.llm.stream(options)`，模型运行时按配置找到适配器。\n\n现在可以回答开头的问题了。选择安装哪个适配器的判断放在应用入口。假如你在排查“模型没有响应”，先分清以下两种现象。\n\n- 主循环还在等 `llm`。先看模型运行时有没有启动、服务在这个作用域里是否可见。\n- 主循环已经启动，调用模型却失败了。再检查适配器是否登记、指定的供应商是否存在、配置是否有效。\n\n## 和 pi agent 放在一起看\n\n同一个需求，换两个出发点试试。我们要在 agent 里加一个查时间的工具。\n\n在 pi 的扩展里，可以通过 `pi.registertool()` 把工具交给现有 agent。接下来重点看模型何时调用它、工具返回什么，以及哪些事件可以监听。\n\n在 namidsh 里，可以把时钟做成独立插件。它声明需要 `tools`，启动时登记工具，卸载时撤销登记。再往下看，会发现负责维护工具清单的模块和主循环自己也都是插件。\n\n两边都能加工具，也都能响应事件。读 pi 扩展示例时，我先找**现有 agent 给了我哪些扩展入口**。读 cordis 时，我先找**这些模块怎样组合成一个能运行的 agent**。\n\n## 读源码时，沿着一个服务走\n\n1. 从 [应用入口](https://github.com/aa1143/namidsh/blob/main/apps/web/src/main.ts) 找到核心套件、模型适配器和网页入口分别在哪里安装。\n2. 打开 [核心套件](https://github.com/aa1143/namidsh/blob/main/packages/agent-spine/src/index.ts)，找出主循环依赖的四项服务。\n3. 对照 [模型运行时](https://github.com/aa1143/namidsh/blob/main/packages/llm/src/index.ts) 里的 `registeradapter` 和 `stream`。前者回答“谁来做”，后者回答“怎样用”。\n\n再回头看这五个词，runtime 负责组织，plugin 是安装单位，service 是可调用的能力，context 提供访问入口，inject 列出依赖。只要能在一段代码里找出这五个角色，就已经能读懂它的组装方式。\n\n## 三道自测题\n\n\u003cdetails>\u003csummary>手动把模型传给构造函数，也算依赖注入吗？\u003c/summary>\u003cp>算。对象由外部准备并传入，就已经是依赖注入。cordis 还可以跟踪服务何时出现、消失和恢复。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>想接入一个新的模型供应商，优先修改哪里？\u003c/summary>\u003cp>先写符合现有接口的适配器，再在应用入口安装并配置它。只要接口能表达新模型的能力，主循环可以保持原样。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>装好模型、工具、会话，为什么主循环还没启动？\u003c/summary>\u003cp>回到声明逐项检查。示例还需要 systemprompt。只要有一个必需服务不可用，主循环就不能启动。\u003c/p>\u003c/details>\n"},{"title":"Cordis 的动态运行机制","topic":"agent","slug":"cordis-02","href":"/mo-notes-web/notes/cordis-02/","date":"2026-12-17","description":"拔掉一个插件，观察哪些模块停下来，哪些还能工作，以及恢复时谁来收拾旧资源。","text":"cordis 的动态运行机制 agent 开发 拔掉一个插件，观察哪些模块停下来，哪些还能工作，以及恢复时谁来收拾旧资源。 cordis deepseek harness fiber effect waterfall 生命周期    \n                       \n                  \n                                                    \n            \n                   \n         \n                                                                \n            \n   \n\n上节课把 agent 组装好之后，网页已经可以回答“现在几点？”。现在做两次实验。第一次只卸载时钟插件，第二次卸载整个工具服务。两次都查不到时间，网页还能不能继续聊天？\n\n先猜一个答案，再试试下面的依赖图。这里模拟的是 namidsh 的服务关系，假设模型、会话和系统提示词一直可用。\n\n\u003cdiv data-lab=\"lifecycle\">\u003c/div>\n\n## fiber 记录一次安装\n\n继续用软件公司的例子。插件代码像一份部门组建方案。同一份方案可以在不同分公司各执行一次。两边的人员、运行状态和待交接事项需要分别记录。\n\n**fiber 就是一次插件挂载的运行档案。** 它跟着这次安装走。用户提问十次，已经启动的插件可以处理十次请求，通常不需要创建十个新的 fiber。\n\n在 namidsh 中能看到六种状态。\n\n| 状态 | 这时正在做什么 |\n| --- | --- |\n| pending | 必需的服务还没到齐，先等待 |\n| loading | 开始执行初始化逻辑 |\n| active | 初始化完成，可以工作 |\n| unloading | 停止工作，执行清理 |\n| disposed | 这次安装已经被永久移除 |\n| failed | 初始化失败，等待排查 |\n\n最容易混淆的是等待和卸载。一个还在等工具服务的主循环，条件补齐后可以再启动。一个已经被明确移除的插件，要用它就得重新安装。\n\n## 依赖为什么会逐层传播？\n\n把开头的两个实验拆开看。\n\n**只卸载时钟。** 时钟插件从工具清单里撤掉了 `get_time`。主循环依赖的 `tools` 服务依然存在，所以仍然可以处理别的请求。模型即使给出一个看似准确的时间，也不能证明它调用了真实时钟。\n\n**卸载工具服务。** 主循环发现自己的必需依赖消失，先清理，再回到等待状态。网页入口依赖主循环提供的 `agentloop`，因此也要停下来。独立工作的会话服务没有失去依赖，可以继续运行。\n\n重新安装工具服务后，仍然挂载的插件会在条件满足时恢复。这里恢复的是处理新请求的能力。中途断开的请求是否重试、如何续接，需要应用自己设计。\n\n> 排查连锁停机时，先找最早消失的那项服务。最后一个报错的模块，可能只是离用户最近的那个。\n\n## effect 让资源跟着插件走\n\n假设工具组每秒刷新一次状态。第一次安装时开了一个定时器，卸载时忘了关。再装一次，每秒就刷新两次。几轮调试之后，日志会越刷越快。\n\n解决办法是把“怎么创建”和“怎么撤销”写在一起。\n\n```js\nctx.effect(() => {\n  const timer = setinterval(refreshstatus, 1000)\n  return () => clearinterval(timer)\n})\n```\n\n外层函数现在执行，返回的函数留给以后清理。fiber 会记住这笔交接事项。插件停止时，框架调用清理函数，旧定时器就不会跟着下一次启动继续跑。\n\n换成工具注册也是一样。登记工具时拿到撤销函数，交给 effect 保管。框架只能回收它知道如何清理的资源，自己在外面打开的连接也要显式安排关闭。\n\n## event 和 waterfall 怎样选？\n\n### 只想知道发生了什么\n\n工具执行完，界面想更新状态，日志想记录耗时。工具模块没必要挨个认识它们。用一个自定义事件就能表达这个关系。\n\n```js\nctx.on('tool-finished', recordduration)\nctx.on('tool-finished', updatepanel)\nctx.emit('tool-finished', result)\n```\n\n这相当于公司群里发了一条完成通知。接收方各做各的事。这里的事件名用于教学，实际项目要看触发方使用的名字。\n\n### 想在执行前做决定\n\n假如工具准备删除整个工作目录，等到“执行完成”再发通知就太迟了。检查必须发生在动作之前。namidsh 在工具执行前提供了 `tools/pre-execute` 这样的入口。\n\n在这里，waterfall 里的处理函数可以调用 `next()` 把决定传给下一层，也可以直接返回拒绝结果。外层还可以等下一层返回以后，再处理结果。下面是简化的审批逻辑。\n\n```js\nasync function review(request, next) {\n  if (needsapproval(request) && !(await askuser(request))) {\n    return { allow: false }\n  }\n  return next()\n}\n```\n\n这个判断的关键在于时机。审计记录可以等动作完成，权限决定要在动作执行前生效。处理函数能改动哪些参数、能否中止，要看具体调用点怎样使用返回值。\n\n## 两个 agent 能共用一套框架吗？\n\n可以。假设编程助手使用 deepseek，可以读写代码、运行命令。研究助手使用 qwen，只需要检索资料。两者的主循环都想写 `ctx.llm`，又不能误拿对方的工具。\n\n完整 cordis 可以为不同插件子树隔离同名服务，让它们在各自的 context 下解析到不同实现。单纯新建一个子插件并不会自动隔离全部服务。学习版 namidsh 省略了部分作用域隔离机制，做这个练习时，用两个独立的根 context 更容易观察。\n\n服务作用域决定插件能看到哪份服务。真正的文件和命令权限，还要由执行环境落实。\n\n## 把启动和一次提问分开看\n\n1. **应用启动。** 入口创建 context，安装核心套件、模型适配器和网页入口。框架根据依赖安排各插件启动。\n2. **用户提问。** 网页入口找到会话，把“现在几点？”交给主循环，主循环向模型发送消息和可用工具清单。\n3. **模型请求工具。** 工具运行时检查调用条件，执行时钟工具。结果写回会话，主循环再次请求模型。\n4. **回答结束。** 网页收到流式文本，这轮任务完成。模型、工具和网页插件可以继续为下一轮服务。\n\n这两条时间线解释了我读 pi 和 deepseek harness 时的不同关注点。沿 pi 的扩展事件，可以追踪一次工具调用。沿 cordis 的 fiber 和服务依赖，还能解释为什么整个主循环会停下、又为什么能恢复。\n\n想核对实现，可以分别读 [fiber 的状态切换](https://github.com/aa1143/namidsh/blob/main/packages/cordis/src/fiber.ts)、[事件分发](https://github.com/aa1143/namidsh/blob/main/packages/cordis/src/events.ts) 和 [完整 cordis 的作用域说明](https://github.com/deepseek-ai/deepseek-harness/tree/master/vendor/cordis)。\n\n## 五道自测题\n\n\u003cdetails>\u003csummary>同一个插件安装两次，运行档案有几份？\u003c/summary>\u003cp>两次独立挂载各有一个 fiber。能否同时成功启动，还取决于是否存在同名服务冲突。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>只卸载时钟，网页入口会跟着停吗？\u003c/summary>\u003cp>在本课的依赖关系下不会。工具管理服务还在，只是清单里少了时钟。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>为什么重装一次，日志就多打印一遍？\u003c/summary>\u003cp>优先检查旧监听器和定时器有没有撤销。可以把清理函数交给 effect，让它和插件一起停止。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>要阻止一次工具执行，能只监听完成事件吗？\u003c/summary>\u003cp>不能。需要在执行前做出决定，并确保执行器遵守这个决定。完成事件适合审计和展示。\u003c/p>\u003c/details>\n\n\u003cdetails>\u003csummary>回答结束之后，主循环插件的 fiber 要销毁吗？\u003c/summary>\u003cp>通常不用。结束的是一轮任务，后续请求还可以复用运行中的插件。\u003c/p>\u003c/details>\n"}]}</script> <script>(() => {
+  const $ = (s) => document.querySelector(s),
+    all = (s) => Array.from(document.querySelectorAll(s));
+  const { index, topics } = JSON.parse($('#catalog').textContent),
+    home = document.body.dataset.home === 'yes';
+  const root = home ? '' : $('#nav a[data-nav=home]').getAttribute('href').split('#')[0],
+    theme = $('#theme'),
+    menu = $('#menu'),
+    nav = $('#nav');
+  const label = () => {
+    theme.title = document.documentElement.dataset.theme === 'dark' ? '切换浅色模式' : '切换深色模式';
+    theme.setAttribute('aria-label', theme.title);
+  };
+  theme.onclick = () => {
+    const el = document.documentElement;
+    el.dataset.theme = el.dataset.theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('mo-theme', el.dataset.theme);
+    } catch {}
+    label();
+  };
+  label();
+  const setMenu = (on) => {
+    menu.setAttribute('aria-expanded', String(on));
+    nav.classList.toggle('open', on);
+  };
+  menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target)) setMenu(false);
+  });
+  const title = document.title;
+  function route() {
+    let [name, id = '', anchor = ''] = location.hash.slice(1).split('/');
+    const panel = $('#offline-reader');
+    if (panel && name === 'notes') {
+      const tmpl = all('template[data-entry]').find((t) => t.dataset.entry === id);
+      if (tmpl) {
+        for (const v of ['#homeView', '#aboutView', '#archiveView']) $(v).hidden = true;
+        if (panel.dataset.slug !== id) {
+          panel.replaceChildren(tmpl.content.cloneNode(true));
+          panel.dataset.slug = id;
+        }
+        panel.hidden = false;
+        for (const a of all('[data-nav]')) a.removeAttribute('aria-current');
+        $('[data-nav="archive"]').setAttribute('aria-current', 'page');
+        document.title = panel.querySelector('h1').textContent + ' · ' + title.split(' · ').pop();
+        window.dispatchEvent(new Event('mo-page'));
+        let h;
+        try {
+          h = anchor && document.getElementById(decodeURIComponent(anchor));
+        } catch {}
+        if (h && panel.contains(h)) h.scrollIntoView();
+        else window.scrollTo(0, 0);
+        return;
+      }
+    }
+    if (panel && !panel.hidden) {
+      panel.hidden = true;
+      panel.replaceChildren();
+      panel.dataset.slug = '';
+      window.dispatchEvent(new Event('mo-page'));
+    }
+    if (!home) name = 'archive';
+    if (!['archive', 'about', 'topics'].includes(name)) name = 'home';
+    if (!topics.some((t) => t.id === id)) id = '';
+    for (const a of all('[data-nav]')) {
+      if (a.dataset.nav === name) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    if (!home) return;
+    $('#homeView').hidden = !['home', 'topics'].includes(name);
+    $('#archiveView').hidden = name !== 'archive';
+    $('#aboutView').hidden = name !== 'about';
+    document.title =
+      name === 'archive'
+        ? (topics.find((t) => t.id === id)?.name ?? '笔记归档') + ' · ' + title
+        : name === 'about'
+          ? '关于我 · ' + title
+          : title;
+    if (name === 'archive') {
+      for (const a of all('[data-filter]'))
+        a.setAttribute('aria-current', a.dataset.filter === id ? 'true' : 'false');
+      let number = 0;
+      for (const n of all('[data-topic]')) {
+        n.hidden = !!id && n.dataset.topic !== id;
+        if (!n.hidden) number++;
+      }
+      $('#empty').hidden = number > 0;
+    }
+    if (name === 'topics') $('#topics').scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  if ($('#offline-reader')) {
+    document.querySelector('.skip').onclick = (e) => {
+      e.preventDefault();
+      $('#main').focus();
+      window.scrollTo(0, 0);
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#notes/"]');
+      if (a && location.hash === a.hash) route();
+    });
+  }
+  if ($('#offline-reader') && !location.hash && document.body.dataset.start)
+    location.hash = document.body.dataset.start;
+  route();
+  const dialog = $('#search'),
+    input = $('#query'),
+    results = $('#results');
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = 'Ctrl K';
+  function render() {
+    results.replaceChildren();
+    const q = input.value.trim().toLowerCase().split(/\s+/);
+    const matches = (value) => q.every((word) => value.toLowerCase().includes(word));
+    const put = (name, href, meta) => {
+      const a = document.createElement('a'),
+        s = document.createElement('span');
+      a.textContent = name;
+      s.textContent = meta;
+      a.append(s);
+      a.href = href;
+      a.onclick = () => dialog.close();
+      results.append(a);
+    };
+    for (const t of topics)
+      if (matches([t.name, t.desc, t.keywords].join(' ')))
+        put(t.name, root + '#archive/' + t.id, '专题');
+    for (const n of index)
+      if (matches(n.text)) put(n.title, $('#offline-reader') ? '#notes/' + n.slug : n.href, n.date);
+    if (!results.childElementCount) {
+      const p = document.createElement('p');
+      p.textContent = '没有找到匹配的专题或笔记';
+      results.append(p);
+    }
+  }
+  function show() {
+    setMenu(false);
+    input.value = '';
+    render();
+    dialog.showModal();
+    input.focus();
+  }
+  $('#openSearch').onclick = show;
+  input.oninput = render;
+  dialog.onclick = (e) => {
+    if (
+      e.target === dialog &&
+      (e.clientX < dialog.getBoundingClientRect().left ||
+        e.clientX > dialog.getBoundingClientRect().right ||
+        e.clientY < dialog.getBoundingClientRect().top ||
+        e.clientY > dialog.getBoundingClientRect().bottom)
+    )
+      dialog.close();
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      dialog.open ? dialog.close() : show();
+      return;
+    }
+    if (!dialog.open) return;
+    const links = all('#results a'),
+      i = links.indexOf(document.activeElement);
+    if (e.key === 'Enter' && document.activeElement === input) {
+      e.preventDefault();
+      links[0]?.click();
+    }
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      const n = i + (e.key === 'ArrowUp' ? -1 : 1);
+      (links[n] || input).focus();
+    }
+  });
+})();
+</script> <script>(() => {
+  const services = [
+    [
+      '模型组',
+      'ctx.llm',
+      '主循环把消息交给模型组。模型组查找已登记的适配器，把请求发往 DeepSeek 或离线模型。',
+    ],
+    [
+      '工具组',
+      'ctx.tools',
+      '主循环询问有哪些工具可用。时钟插件在这里登记 get_time，工具组根据名字找到并执行它。',
+    ],
+    [
+      '会话组',
+      'ctx.sessions',
+      '会话组保留消息和工具结果。模型第二次收到请求时，就能读到刚才查询出的时间。',
+    ],
+  ];
+  const cases = [
+    [
+      '全部运行',
+      ['已登记', '运行中', '运行中', '运行中'],
+      '时钟已登记，工具服务可用。主循环和网页入口都能处理新请求。',
+    ],
+    [
+      '卸载时钟',
+      ['已卸载', '运行中', '运行中', '运行中'],
+      '只撤销了 get_time 的登记。网页仍能对话，主循环也可以调用其他工具。',
+    ],
+    [
+      '卸载工具服务',
+      ['等待依赖', '已卸载', '等待依赖', '等待依赖'],
+      '时钟和主循环都在等 tools。主循环停止后，网页入口因缺少 agentLoop 也进入等待。选择“全部运行”可以恢复。',
+    ],
+  ];
+  function lab(el) {
+    const first = el.dataset.lab === 'services';
+    el.className = 'lab';
+    el.innerHTML =
+      '<div class="lab-top"><strong>' +
+      (first ? 'Agent 的分工' : '插件状态模拟') +
+      '</strong><small>' +
+      (first ? '点选部门查看职责' : '切换场景观察依赖') +
+      '</small></div>' +
+      (first
+        ? '<div class="lab-grid"><div class="hub">主循环<small>Agent Loop</small></div><div class="wires" aria-hidden="true"></div>' +
+          services
+            .map(([label, s]) => '<button>' + label + '<small>' + s + '</small></button>')
+            .join('') +
+          '</div>'
+        : '<div class="lab-switches">' +
+          cases.map(([label]) => '<button>' + label + '</button>').join('') +
+          '</div><div class="states"></div>') +
+      '<div class="caption" aria-live="polite"></div>';
+    const buttons = [...el.querySelectorAll('button')];
+    function pick(i) {
+      buttons.forEach((btn, j) => btn.setAttribute('aria-pressed', String(i === j)));
+      el.querySelector('.caption').textContent = (first ? services : cases)[i][2];
+      if (!first)
+        el.querySelector('.states').innerHTML = ['时钟插件', '工具服务', '主循环', '网页入口']
+          .map((name, j) => {
+            const status = cases[i][1][j];
+            return (
+              '<div class="' +
+              (status === '已卸载' ? 'off' : status === '等待依赖' ? 'wait' : '') +
+              '">' +
+              name +
+              '<small>' +
+              status +
+              '</small></div>'
+            );
+          })
+          .join('');
+    }
+    buttons.forEach((btn, i) => (btn.onclick = () => pick(i)));
+    pick(0);
+  }
+  let lastArticle = null,
+    release = () => {};
+  function mount() {
+    const article = document.querySelector('article');
+    if (article === lastArticle) return;
+    release();
+    lastArticle = article;
+    if (!article) return;
+    const wrap = article.closest('.reading'),
+      toc = [...wrap.querySelectorAll('.toc a')];
+    const headings = [...article.querySelectorAll('.prose h2,.prose h3')];
+    const progress = document.querySelector('.reading-progress');
+    function update() {
+      const y = document.querySelector('header').offsetHeight + 30;
+      let at = headings.reduce((v, h, k) => (h.getBoundingClientRect().top <= y ? k : v), 0);
+      const fraction = Math.min(
+        1,
+        scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight),
+      );
+      if (fraction >= 0.999) at = headings.length - 1;
+      toc.forEach((a, i) => {
+        if (i === at) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      progress.style.transform = 'scaleX(' + fraction + ')';
+    }
+    const clean = new AbortController();
+    release = () => clean.abort();
+    for (const name of ['scroll', 'resize'])
+      window.addEventListener(name, update, { passive: true, signal: clean.signal });
+    article.addEventListener('toggle', update, { capture: true, signal: clean.signal });
+    for (const el of article.querySelectorAll('[data-lab]')) lab(el);
+    const buttons = [...article.querySelectorAll('[data-size]')];
+    let size = 0;
+    try {
+      size = Number(localStorage.getItem('mo-size')) || 0;
+    } catch {}
+    function resize(delta) {
+      size = Math.min(3, Math.max(-1, size + delta));
+      if (size === 0) article.style.removeProperty('--reading-size');
+      else article.style.setProperty('--reading-size', 1.125 + size * 0.14 + 'rem');
+      buttons.forEach((b) => (b.disabled = b.dataset.size === '1' ? size === 3 : size === -1));
+      try {
+        localStorage.setItem('mo-size', String(size));
+      } catch {}
+      update();
+    }
+    buttons.forEach((b) => (b.onclick = () => resize(Number(b.dataset.size))));
+    resize(0);
+    for (const link of article.querySelectorAll('.compact-toc a')) {
+      link.onclick = () => {
+        link.closest('details').open = false;
+      };
+    }
+    for (const pre of article.querySelectorAll('pre')) {
+      const copy = document.createElement('button');
+      copy.textContent = '复制';
+      copy.className = 'copy';
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(pre.querySelector('code').textContent);
+          copy.textContent = '已复制';
+        } catch {
+          copy.textContent = '请手动复制';
+        }
+        setTimeout(() => (copy.textContent = '复制'), 1800);
+      };
+      pre.prepend(copy);
+    }
+  }
+  window.addEventListener('mo-page', mount);
+  mount();
+})();
+</script> </body> </html>
